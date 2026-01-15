@@ -7,6 +7,7 @@ package View;
 import Controller.MovieData;
 import Model.Movies;
 import java.awt.CardLayout;
+import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -24,13 +25,30 @@ public class User extends javax.swing.JFrame {
 public User() {
     initComponents();
     loadMoviesForUser();
+    jTextField1.setEditable(false); // Price auto-filled
 }
 private void loadMoviesForUser() {
     DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
     model.setRowCount(0);
 
-    for (Movies m : MovieData.movieList) {
+    for (Movies m : MovieData.getMovieList()) {
         model.addRow(new Object[]{
+            m.getMovieId(),
+            m.getName(),
+            m.getGenre(),
+            m.getDuration(),
+            m.getTime(),
+            m.getPrice()
+        });
+    }
+}
+private void refreshUserMovieTable() {
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+    model.setRowCount(0);
+
+    for (Movies m : MovieData.getMovieList()) {
+        model.addRow(new Object[]{
+            m.getMovieId(),
             m.getName(),
             m.getGenre(),
             m.getDuration(),
@@ -57,19 +75,23 @@ private void loadMoviesForUser() {
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
-        jPanel5 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
         jPanel6 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
         jTextField2 = new javax.swing.JTextField();
         jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
         jButton4 = new javax.swing.JButton();
+        jPanel5 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jButton5 = new javax.swing.JButton();
+        jButton6 = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jTextField4 = new javax.swing.JTextField();
+        jTextField5 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -146,40 +168,6 @@ private void loadMoviesForUser() {
 
         jPanel4.setLayout(new java.awt.CardLayout());
 
-        jPanel5.setBackground(new java.awt.Color(102, 102, 255));
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
-            },
-            new String [] {
-                "Movies", "Genre ", "Duration", "Movie Time", "Price"
-            }
-        ));
-        jScrollPane1.setViewportView(jTable1);
-
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGap(113, 113, 113)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 392, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(114, Short.MAX_VALUE))
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGap(60, 60, 60)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(126, Short.MAX_VALUE))
-        );
-
-        jPanel4.add(jPanel5, "card2");
-
         jPanel6.setBackground(new java.awt.Color(51, 102, 255));
 
         jLabel1.setText("User Name :");
@@ -188,17 +176,15 @@ private void loadMoviesForUser() {
 
         jLabel3.setText("Select Movie :");
 
-        jLabel4.setText("Show Times :");
-
         jTextField2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jTextField2ActionPerformed(evt);
             }
         });
 
-        jTextField4.addActionListener(new java.awt.event.ActionListener() {
+        jTextField3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField4ActionPerformed(evt);
+                jTextField3ActionPerformed(evt);
             }
         });
 
@@ -220,12 +206,10 @@ private void loadMoviesForUser() {
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jTextField4, javax.swing.GroupLayout.DEFAULT_SIZE, 215, Short.MAX_VALUE)
-                            .addComponent(jTextField1)
+                            .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 215, Short.MAX_VALUE)
                             .addComponent(jTextField3)
                             .addComponent(jTextField2)))
                     .addGroup(jPanel6Layout.createSequentialGroup()
@@ -248,16 +232,103 @@ private void loadMoviesForUser() {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTextField1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField4))
-                .addGap(67, 67, 67)
+                .addGap(108, 108, 108)
                 .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(105, Short.MAX_VALUE))
         );
 
         jPanel4.add(jPanel6, "card3");
+
+        jPanel5.setBackground(new java.awt.Color(102, 102, 255));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
+            },
+            new String [] {
+                "Movie ID", "Movies", "Genre ", "Duration", "Movie Time", "Price"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        jButton5.setText("SortByName");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+
+        jButton6.setText("SortByID");
+        jButton6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton6ActionPerformed(evt);
+            }
+        });
+
+        jLabel4.setText("Binary Search :");
+
+        jLabel6.setText("Linear Search :");
+
+        jTextField4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField4ActionPerformed(evt);
+            }
+        });
+
+        jTextField5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField5ActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(51, 51, 51)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(jPanel5Layout.createSequentialGroup()
+                            .addGap(6, 6, 6)
+                            .addComponent(jButton5)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 512, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 99, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jTextField4, javax.swing.GroupLayout.DEFAULT_SIZE, 126, Short.MAX_VALUE)
+                            .addComponent(jTextField5))))
+                .addContainerGap(56, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addGap(39, 39, 39)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton5)
+                    .addComponent(jButton6))
+                .addGap(40, 40, 40))
+        );
+
+        jPanel4.add(jPanel5, "card2");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -297,8 +368,11 @@ private void loadMoviesForUser() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-CardLayout cl = (CardLayout) jPanel4.getLayout();
-    cl.show(jPanel4, "card2");        // TODO add your handling code here:
+                                        
+    loadMoviesForUser();   // refresh data
+    CardLayout cl = (CardLayout) jPanel4.getLayout();
+    cl.show(jPanel4, "card2");
+
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
@@ -317,10 +391,245 @@ CardLayout cl = (CardLayout) jPanel4.getLayout();
     }//GEN-LAST:event_jTextField2ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // TODO add your handling code here:
+                                       
+    String userName = jTextField2.getText().trim();
+    String movieName = jTextField3.getText().trim();
+
+    // Basic validation
+    if (userName.isEmpty() || movieName.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Please enter user name and movie name"
+        );
+        return;
+    }
+
+    Movies selectedMovie = null;
+
+    // Find movie by name
+    for (Movies m : MovieData.getMovieList()) {
+        if (m.getName().equalsIgnoreCase(movieName)) {
+            selectedMovie = m;
+            break;
+        }
+    }
+
+    if (selectedMovie == null) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Movie not found. Please enter a valid movie name."
+        );
+        return;
+    }
+
+    int confirm = javax.swing.JOptionPane.showConfirmDialog(
+        this,
+        "Confirm booking?\n\nUser: " + userName +
+        "\nMovie: " + selectedMovie.getName() +
+        "\nTime: " + selectedMovie.getTime() +
+        "\nPrice: " + selectedMovie.getPrice(),
+        "Confirm Booking",
+        javax.swing.JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+        return;
+    }
+
+    // Create and save booking
+    boolean saved = MovieData.addBooking(
+        new Model.Booking(
+            userName,
+            selectedMovie.getName(),
+            selectedMovie.getTime(),
+            selectedMovie.getPrice()
+        )
+    );
+
+    if (!saved) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Booking failed. Please try again."
+        );
+        return;
+    }
+
+    javax.swing.JOptionPane.showMessageDialog(
+        this,
+        "Booking confirmed successfully!"
+    );
+
+    // Clear fields
+    jTextField2.setText("");
+    jTextField3.setText("");
+    jTextField1.setText("");
+
+
     }//GEN-LAST:event_jButton4ActionPerformed
 
+    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
+                                          
+    String movieName = jTextField3.getText().trim();
+
+    // Empty input check
+    if (movieName.isEmpty()) {
+        jTextField1.setText(""); // clear price
+        return;
+    }
+
+    Movies foundMovie = null;
+
+    // Search movie by name
+    for (Movies m : MovieData.getMovieList()) {
+        if (m.getName().equalsIgnoreCase(movieName)) {
+            foundMovie = m;
+            break;
+        }
+    }
+
+    // Movie not found
+    if (foundMovie == null) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Movie not found. Please enter a valid movie name."
+        );
+        jTextField1.setText("");
+        return;
+    }
+
+    // Auto-fill price
+    jTextField1.setText(String.valueOf(foundMovie.getPrice()));
+     // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField3ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+                                        
+    ArrayList<Movies> list = MovieData.getMovieList();
+
+    // Bubble Sort by Movie Name
+    for (int i = 0; i < list.size() - 1; i++) {
+        for (int j = 0; j < list.size() - i - 1; j++) {
+            if (list.get(j).getName()
+                    .compareToIgnoreCase(list.get(j + 1).getName()) > 0) {
+
+                Movies temp = list.get(j);
+                list.set(j, list.get(j + 1));
+                list.set(j + 1, temp);
+            }
+        }
+    }
+
+    refreshUserMovieTable();
+     // TODO add your handling code here:
+    }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+                                      
+    ArrayList<Movies> list = MovieData.getMovieList();
+
+    // Selection Sort by Movie ID
+    for (int i = 0; i < list.size() - 1; i++) {
+        int minIndex = i;
+
+        for (int j = i + 1; j < list.size(); j++) {
+            if (list.get(j).getMovieId() < list.get(minIndex).getMovieId()) {
+                minIndex = j;
+            }
+        }
+
+        Movies temp = list.get(i);
+        list.set(i, list.get(minIndex));
+        list.set(minIndex, temp);
+    }
+
+    refreshUserMovieTable();
+      // TODO add your handling code here:
+    }//GEN-LAST:event_jButton6ActionPerformed
+
+    private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
+
+    String search = jTextField5.getText().trim();
+
+    if (search.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Enter movie name");
+        return;
+    }
+
+    DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+    model.setRowCount(0);
+
+    boolean found = false;
+
+    for (Movies m : MovieData.getMovieList()) {
+        if (m.getName().equalsIgnoreCase(search)) {
+            model.addRow(new Object[]{
+                m.getMovieId(),
+                m.getName(),
+                m.getGenre(),
+                m.getDuration(),
+                m.getTime(),
+                m.getPrice()
+            });
+            found = true;
+        }
+    }
+
+    if (!found) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Movie not found");
+        refreshUserMovieTable();
+    }
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField5ActionPerformed
+
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
+
+    String input = jTextField4.getText().trim();
+
+    int targetId;
+    try {
+        targetId = Integer.parseInt(input);
+    } catch (NumberFormatException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Enter valid Movie ID");
+        return;
+    }
+
+    ArrayList<Movies> list = MovieData.getMovieList();
+
+    // Ensure sorted by ID
+    list.sort((a, b) -> Integer.compare(a.getMovieId(), b.getMovieId()));
+
+    int low = 0;
+    int high = list.size() - 1;
+    boolean found = false;
+
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        Movies m = list.get(mid);
+
+        if (m.getMovieId() == targetId) {
+            DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+            model.setRowCount(0);
+            model.addRow(new Object[]{
+                m.getMovieId(),
+                m.getName(),
+                m.getGenre(),
+                m.getDuration(),
+                m.getTime(),
+                m.getPrice()
+            });
+            found = true;
+            break;
+        } else if (m.getMovieId() < targetId) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+
+    if (!found) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Movie ID not found");
+        refreshUserMovieTable();
+    }
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField4ActionPerformed
 
@@ -354,11 +663,14 @@ CardLayout cl = (CardLayout) jPanel4.getLayout();
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
+    private javax.swing.JButton jButton6;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -371,5 +683,6 @@ CardLayout cl = (CardLayout) jPanel4.getLayout();
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
+    private javax.swing.JTextField jTextField5;
     // End of variables declaration//GEN-END:variables
 }
